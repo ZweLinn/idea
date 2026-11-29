@@ -20,7 +20,7 @@ class Idea extends Model
     ];
 
     protected $attributes = [
-        "status" => IdeaStatus::PENDING,
+        "status" => "pending",
     ];
 
     public function user(): BelongsTo
