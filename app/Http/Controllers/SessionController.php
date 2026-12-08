@@ -19,7 +19,7 @@ class SessionController extends Controller
             return back()->withErrors("Wrong credentials");
         }
         $request->session()->regenerate();
-        return redirect()->intended('/');
+        return redirect()->intended('/')->with('success' , 'You are now logged in');
     }
 
     public function destory(){
