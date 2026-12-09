@@ -22,8 +22,11 @@ class SessionController extends Controller
         return redirect()->intended('/')->with('success' , 'You are now logged in');
     }
 
-    public function destory(){
+    public function destory(SessionRequest $request){
         Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         return redirect('/');
     }
 
