@@ -10,7 +10,7 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth', 'login'])->group(function () {
-    Route::get('/idea', [IdeaController::class, 'index']);
+    Route::get('/idea', [IdeaController::class, 'index'])->name('idea');
     Route::get('/idea/create', [IdeaController::class, 'create'])->name(
         'idea.create',
     );
