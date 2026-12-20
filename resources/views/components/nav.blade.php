@@ -1,5 +1,5 @@
 <nav class="border-b border-border px-6">
-    <div class="max-w-7xl mx-auto h-16 flex items-center justify-between" >
+    <div class="max-w-7xl  mx-auto h-16 flex items-center justify-between" >
         <div>
             <a href="" class="font-black text-3xl">Idea</a>
         </div>

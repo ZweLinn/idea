@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\IdeaStatus;
 use App\Models\Idea;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -11,20 +13,38 @@ class IdeaController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $ideas = Auth::user()->ideas()->get();
+        $status = $request->query('status', 'all');
+        $selectedStatus = IdeaStatus::tryFrom($status);
 
-        return view('idea.index', compact('ideas'));
+        /** @var User $user */
+        $user = Auth::user();
+
+        $ideas = $user
+            ->ideas()
+            ->when($selectedStatus, fn ($query) => $query->where('status', $selectedStatus->value))
+            ->get();
+
+        $counts = $user
+            ->ideas()
+            ->selectRaw('status, count(*) as count')
+            ->groupBy('status')
+            ->pluck('count', 'status');
+
+        $statusCount = ['all' => $counts->sum()];
+
+        foreach (IdeaStatus::cases() as $case) {
+            $statusCount[$case->value] = (int) ($counts[$case->value] ?? 0);
+        }
+
+        return view('idea.index', compact('ideas', 'status', 'statusCount'));
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        //
-    }
+    public function create() {}
 
     /**
      * Store a newly created resource in storage.
@@ -39,7 +59,7 @@ class IdeaController extends Controller
      */
     public function show(Idea $idea)
     {
-        //
+        return view('idea.show', compact('idea'));
     }
 
     /**
