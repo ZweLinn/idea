@@ -26,17 +26,7 @@ class IdeaController extends Controller
             ->when($selectedStatus, fn ($query) => $query->where('status', $selectedStatus->value))
             ->get();
 
-        $counts = $user
-            ->ideas()
-            ->selectRaw('status, count(*) as count')
-            ->groupBy('status')
-            ->pluck('count', 'status');
-
-        $statusCount = ['all' => $counts->sum()];
-
-        foreach (IdeaStatus::cases() as $case) {
-            $statusCount[$case->value] = (int) ($counts[$case->value] ?? 0);
-        }
+        $statusCount = $user->ideas()->statusCounts();
 
         return view('idea.index', compact('ideas', 'status', 'statusCount'));
     }
