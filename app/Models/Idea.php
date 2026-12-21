@@ -23,6 +23,7 @@ class Idea extends Model
 
     protected $attributes = [
         'status' => 'pending',
+        'links' => '[]',
     ];
 
     public function user(): BelongsTo

@@ -21,15 +21,15 @@ class IdeaPolicy
      */
     public function view(User $user, Idea $idea): bool
     {
-        return false;
+        return $idea->user_id === $user->id;
     }
 
     /**
      * Determine whether the user can create models.
      */
-    public function create(User $user): bool
+    public function create(User $user , Idea $idea): bool
     {
-        return false;
+        return $idea->user_id === $user->id;
     }
 
     /**
@@ -37,7 +37,7 @@ class IdeaPolicy
      */
     public function update(User $user, Idea $idea): bool
     {
-        return false;
+        return $idea->user_id === $user->id;
     }
 
     /**
@@ -45,7 +45,7 @@ class IdeaPolicy
      */
     public function delete(User $user, Idea $idea): bool
     {
-        return false;
+        return $idea->user_id === $user->id;
     }
 
     /**
