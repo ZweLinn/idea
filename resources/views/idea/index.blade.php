@@ -4,7 +4,14 @@
         <header class="max-w-7xl mx-auto px-6 py-8 md:py-12">
             <h1 class="text-3xl font-bold">Ideas</h1>
             <p class="text-muted-foreground text-sm rounded-md bg-muted p-2 ">Create your own idea</p>
+            <x-card x-data @click="$dispatch('open-create-idea-modal')" class="max-w-7xl mx-auto mt-10 cursor-pointer h-32 hover:border-primary transition-colors">
+                <p>What's the Idea?</p>
+            </x-card>
         </header>
+
+        <x-idea.create-modal />
+
+
 
         <div class="max-w-7xl mx-auto px-6 flex gap-2 flex-wrap">
 
